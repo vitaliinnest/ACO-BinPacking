@@ -17,8 +17,12 @@ public class ACOAlgorithm
 		_pheromone = new double[items.Count, items.Count];
 
 		for (int i = 0; i < items.Count; i++)
+		{
 			for (int j = 0; j < items.Count; j++)
+			{
 				_pheromone[i, j] = 1.0;
+			}
+		}
 	}
 
 	public List<Bin> Run()
@@ -32,7 +36,8 @@ public class ACOAlgorithm
 			for (int k = 0; k < _params.AntCount; k++)
 			{
 				var ant = new Ant();
-				var order = BuildOrder(); // ← вибір порядку предметів за феромоном
+				// вибір порядку предметів за феромоном
+				var order = BuildOrder();
 				ant.ConstructSolution(order, _capacity);
 				ants.Add(ant);
 			}
@@ -55,21 +60,26 @@ public class ACOAlgorithm
 
 	private List<Item> BuildOrder()
 	{
-		// Можеш почати просто з випадкового порядку:
 		return _items.OrderBy(_ => Guid.NewGuid()).ToList();
 	}
 
 	private void UpdatePheromone(List<Ant> ants)
 	{
 		for (int i = 0; i < _items.Count; i++)
+		{
 			for (int j = 0; j < _items.Count; j++)
+			{
 				_pheromone[i, j] *= (1 - _params.Rho);
+			}
+		}
 
 		foreach (var ant in ants.OrderBy(a => a.Fitness).Take(3))
 		{
 			var order = _items;
 			for (int i = 0; i < order.Count - 1; i++)
+			{
 				_pheromone[i, i + 1] += 1.0 / ant.Fitness;
+			}
 		}
 	}
 }
